@@ -5,6 +5,8 @@
       "namespace": "android_app",
       "package_name": "io.github.silentmaster86.worldradioapp",
       "sha256_cert_fingerprints": [
+        "C6:0A:FB:BE:B7:AF:86:EA:92:43:D1:7C:FF:AB:B6:02:46:BB:D2:C9:0F:9A:58:A9:89:98:EB:A6:3F:06:27:90",
+        "22:CF:B0:20:5D:B6:D0:BA:65:48:77:00:A0:4C:11:7B:42:A7:D6:AB:D0:E9:04:85:80:EC:01:80:21:B5:CB:EA",
         "0C:C0:02:26:15:D4:54:85:27:3B:76:CC:B5:39:D6:AF:71:86:EA:DD:9B:EA:7B:84:BD:29:60:7C:BD:A3:BE:2C"
       ]
     }
