@@ -31,6 +31,11 @@ async function layout(page, first = false) {
       getComputedStyle(node).visibility !== 'hidden' &&
       !node.closest('dialog:not([open])');
     return {
+      appearance: (() => {
+        const select = document.querySelector('#header-appearance');
+        if (!select) return null;
+        return { visible: visible(select), color: getComputedStyle(select).color };
+      })(),
       width: innerWidth,
       overflow: document.documentElement.scrollWidth,
       first: document.querySelector('[data-station-id]')
@@ -66,6 +71,11 @@ async function layout(page, first = false) {
         })),
     };
   });
+  if (metrics.appearance) {
+    assert.equal(Boolean(metrics.appearance.visible), metrics.width >= 375);
+    if (metrics.width >= 375 && metrics.width <= 640)
+      assert.equal(metrics.appearance.color, 'rgba(0, 0, 0, 0)', 'compact appearance label');
+  }
   assert.ok(metrics.overflow <= metrics.width + 1, `overflow ${JSON.stringify(metrics)}`);
   assert.deepEqual(metrics.small, [], `touch targets ${JSON.stringify(metrics)}`);
   if (first) {
