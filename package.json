@@ -48,19 +48,19 @@
     "node": ">=24 <25"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.13",
-    "@babel/preset-env": "^7.29.14",
-    "@babel/preset-react": "^7.29.7",
+    "@babel/core": "^7.29.17",
+    "@babel/preset-env": "^7.29.17",
+    "@babel/preset-react": "^7.29.17",
     "@eslint/js": "^10.0.1",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "babel-jest": "^30.5.2",
-    "eslint": "^10.14.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-x": "^5.30.2",
-    "globals": "^17.14.0",
+    "eslint-plugin-react-x": "^5.30.8",
+    "globals": "^17.15.0",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
-    "prettier": "^3.10.1",
-    "vite": "^8.3.8"
+    "prettier": "^3.10.2",
+    "vite": "^8.4.1"
   }
 }
