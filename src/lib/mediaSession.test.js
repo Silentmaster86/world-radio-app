@@ -93,3 +93,41 @@ test('missing metadata support does not prevent system actions', () => {
   handlers.play();
   expect(session.playbackState).toBe('playing');
 });
+
+test('a second Pause keeps the stream available for a device-level Play', async () => {
+  const { handlers, audio, session } = setup();
+  await handlers.play();
+  handlers.pause();
+  handlers.pause();
+  expect(audio.src).toBe(stations[0].url);
+  expect(audio.play).toHaveBeenCalledTimes(1);
+  audio.emit('play', { paused: false });
+  expect(session.playbackState).toBe('playing');
+  expect(audio.play).toHaveBeenCalledTimes(2);
+});
+
+test('a duplicate media key preserves a device interruption until Play arrives', async () => {
+  const { handlers, audio } = setup();
+  await handlers.play();
+  audio.emit('pause', { paused: true });
+  handlers.pause();
+  expect(player.getSnapshot().interrupted).toBe(true);
+  expect(audio.src).toBe(stations[0].url);
+  await handlers.play();
+  expect(player.getSnapshot().status).toBe('playing');
+});
+
+test.each(['media key', 'screen button'])(
+  '%s resumes before a delayed pause event',
+  async (control) => {
+    const { handlers, audio, session } = setup();
+    await handlers.play();
+    audio.paused = true;
+    if (control === 'media key') await handlers.play();
+    else await player.togglePlay();
+    audio.emit('pause');
+    expect(audio.paused).toBe(false);
+    expect(audio.play).toHaveBeenCalledTimes(2);
+    expect(session.playbackState).toBe('playing');
+  },
+);

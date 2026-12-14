@@ -148,6 +148,13 @@ async function main() {
               ],
             }),
           );
+        const session = navigator.mediaSession;
+        const register = session.setActionHandler.bind(session);
+        window.__mediaActions = {};
+        session.setActionHandler = (action, handler) => {
+          register(action, handler);
+          window.__mediaActions[action] = handler;
+        };
         const NativeAudio = window.Audio;
         window.__recoveryAudio = [];
         window.Audio = function (...args) {
@@ -181,6 +188,21 @@ async function main() {
       await page.locator('[data-player-status="playing"]').first().waitFor({ timeout: 45000 });
       await page.waitForFunction(() => window.__recoveryAudio[0].currentTime > 0.2);
     };
+    await playing();
+    const toggle = page.locator('.main-play-control:visible').first();
+    await toggle.click();
+    await page.locator('[data-player-status="paused"]').first().waitFor();
+    await toggle.click();
+    await playing();
+    // A car can send Pause twice, then resume the element directly.
+    await page.evaluate(() => {
+      window.__mediaActions.pause();
+      window.__mediaActions.pause();
+    });
+    await page.locator('[data-player-status="paused"]').first().waitFor();
+    await page.evaluate(() => {
+      window.__recoveryAudio[0].play().catch(() => {});
+    });
     await playing();
     await page.locator('[data-sleep-timer]').first().click();
     await page.locator('[data-sleep-minutes="15"]').first().click();
