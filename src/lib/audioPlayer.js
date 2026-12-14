@@ -319,9 +319,14 @@ export function createAudioPlayer({
     return result;
   }
 
+  // Android can deliver Play before the queued pause event reaches the page.
+  function isPlaybackRequested() {
+    return state.wantsToPlay && !(active?.hasPlayed && audio.paused);
+  }
+
   function play() {
     if (disposed) return Promise.resolve(false);
-    if (state.wantsToPlay) return active?.result || Promise.resolve(state.status === 'playing');
+    if (isPlaybackRequested()) return active?.result || Promise.resolve(state.status === 'playing');
     if (!state.selectedStationId) return Promise.resolve(false);
     failures = 0;
     sourceIndex = 0;
@@ -338,6 +343,8 @@ export function createAudioPlayer({
 
   function pause({ retainSource = false, interrupted = false } = {}) {
     if (disposed) return;
+    // A media key and the audio element can both report the same interruption.
+    if (retainSource && state.status === 'paused') return;
     const hadPlayingSource = state.playingStationId !== null;
     invalidate();
     sourceIndex = 0;
@@ -363,7 +370,7 @@ export function createAudioPlayer({
 
   function selectStation(id) {
     if (disposed || !stations.some((station) => station.id === id)) return Promise.resolve(false);
-    if (id === state.selectedStationId && state.wantsToPlay)
+    if (id === state.selectedStationId && isPlaybackRequested())
       return active?.result || Promise.resolve(state.status === 'playing');
     invalidate();
     failures = 0;
@@ -410,7 +417,7 @@ export function createAudioPlayer({
     if (
       disposed ||
       state.wantsToPlay ||
-      !state.interrupted ||
+      state.status !== 'paused' ||
       audio.paused ||
       audio.getAttribute('src') === null
     )
@@ -436,7 +443,7 @@ export function createAudioPlayer({
       pause();
       publish({ selectedStationId: stations.find((s) => s.id !== id)?.id || null, status: 'idle' });
     },
-    togglePlay: () => (state.wantsToPlay ? pause() : play()),
+    togglePlay: () => (isPlaybackRequested() ? pause() : play()),
     nextStation: () => step(1),
     prevStation: () => step(-1),
     retry() {
