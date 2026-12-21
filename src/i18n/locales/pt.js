@@ -218,10 +218,6 @@ export default {
   'description.radio-bielsko': 'Radio Bielsko • Notícias locais • Tempo • Informações regionais',
   'description.radio-eska': 'Radio Eska • Dance • Top 40 • Sucessos poloneses',
   'description.rmf-maxx': 'RMF MAXX • Dance • Eletrônica • Música de festa',
-  'description.deutschlandfunk': 'Rádio pública alemã: notícias, atualidades e debates.',
-  'description.deutschlandfunk-kultur': 'Rádio pública alemã com arte, cultura e música.',
-  'description.deutschlandfunk-nova':
-    'Rádio pública alemã com conhecimento, conversa e música alternativa.',
   'storage.favoritesNewer':
     'As favoritas salvas usam um formato mais recente. Os dados originais foram preservados; as alterações valem para esta sessão.',
   'storage.recentNewer':

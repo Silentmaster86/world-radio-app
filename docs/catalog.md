@@ -1,8 +1,7 @@
 # Curated catalog and search
 
-The app currently ships 12 stations as reviewed source data in `src/data/stations.js`.
-The original nine IDs and stream URLs are preserved. Three Deutschlandradio
-programmes add Germany, culture and talk options, and a German language filter.
+The app currently ships 9 stations as reviewed source data in `src/data/stations.js`.
+The original nine IDs and stream URLs are preserved.
 Six previously included SomaFM channels are temporarily removed after reported
 connection failures on Android and pending review of third-party use terms.
 PR Chicago remains in the US catalog.
@@ -19,11 +18,11 @@ are placeholders, not broadcaster logos. Media Session omits missing artwork.
 
 Search requires every word to match somewhere in a station's name, genres or
 static description, in any order. It ignores case, repeated whitespace and
-diacritics including Polish `ł`. Examples: `german culture`, `PR Chicago`.
+diacritics including Polish `ł`. Examples: `local weather`, `PR Chicago`.
 Country, genre, language, Favorites and Recent continue to intersect the search.
 Descriptions describe programming, not the current song.
 
-The first 12 matching stations appear initially. With the current 12-station
+The first 12 matching stations appear initially. With the current 9-station
 catalog there is no **Show more stations** button. The existing feature is kept
 for future larger catalogs: it reveals the next 12 in the same order and moves
 focus to the first newly revealed station. Filtering/search runs over the entire
@@ -31,7 +30,7 @@ catalog before pagination, so a matching station never needs to be revealed firs
 results, total matches and collection size.
 
 `?page=2` will restore the first 24 matches once the catalog again contains
-more than 12 stations. For the current 12-station catalog, it safely falls back
+more than 12 stations. For the current 9-station catalog, it safely falls back
 to page one. Pagination is an accumulated list, not a replacement page. Valid
 pages are positive whole numbers bounded by the catalog's total page count;
 invalid values display the first page. Editing a search/filter/collection resets

@@ -24,7 +24,7 @@ decoding, regional availability, background playback and physical media controls
 still require browser/device review. Keep live network checks separate from the
 deterministic player and storage regression tests.
 
-## Historical catalog expansion: SomaFM and Deutschlandradio
+## Historical catalog expansion: SomaFM
 
 **Current status (8 November 2026):** The six SomaFM channels documented
 below have been **temporarily removed** from the active station catalog.
@@ -40,17 +40,14 @@ an **Other Ways to Listen** section expressly offering open-protocol links for
 external players. The selected 128 kbit/s MP3 streams come from their public SSL
 PLS playlists; the app uses the audio URL, not a playlist as an audio source.
 
-| Station                | Publisher page                                     | Public MP3 playlist/source                                                           |
-| ---------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Groove Salad           | [Channel](https://somafm.com/groovesalad/)         | [PLS](https://somafm.com/groovesalad.pls)                                            |
-| Drone Zone             | [Channel](https://somafm.com/dronezone/)           | [PLS](https://somafm.com/dronezone.pls)                                              |
-| Secret Agent           | [Channel](https://somafm.com/secretagent/)         | [PLS](https://somafm.com/secretagent.pls)                                            |
-| Indie Pop Rocks!       | [Channel](https://somafm.com/indiepop/)            | [PLS](https://somafm.com/indiepop.pls)                                               |
-| Sonic Universe         | [Channel](https://somafm.com/sonicuniverse/)       | [PLS](https://somafm.com/sonicuniverse.pls)                                          |
-| Beat Blender           | [Channel](https://somafm.com/beatblender/)         | [PLS](https://somafm.com/beatblender.pls)                                            |
-| Deutschlandfunk        | [Programme](https://www.deutschlandfunk.de/)       | [Broadcaster stream list](https://www.deutschlandradio.de/streamingdienste-100.html) |
-| Deutschlandfunk Kultur | [Programme](https://www.deutschlandfunkkultur.de/) | [Broadcaster stream list](https://www.deutschlandradio.de/streamingdienste-100.html) |
-| Deutschlandfunk Nova   | [Programme](https://www.deutschlandfunknova.de/)   | [Broadcaster stream list](https://www.deutschlandradio.de/streamingdienste-100.html) |
+| Station          | Publisher page                               | Public MP3 playlist/source                  |
+| ---------------- | -------------------------------------------- | ------------------------------------------- |
+| Groove Salad     | [Channel](https://somafm.com/groovesalad/)   | [PLS](https://somafm.com/groovesalad.pls)   |
+| Drone Zone       | [Channel](https://somafm.com/dronezone/)     | [PLS](https://somafm.com/dronezone.pls)     |
+| Secret Agent     | [Channel](https://somafm.com/secretagent/)   | [PLS](https://somafm.com/secretagent.pls)   |
+| Indie Pop Rocks! | [Channel](https://somafm.com/indiepop/)      | [PLS](https://somafm.com/indiepop.pls)      |
+| Sonic Universe   | [Channel](https://somafm.com/sonicuniverse/) | [PLS](https://somafm.com/sonicuniverse.pls) |
+| Beat Blender     | [Channel](https://somafm.com/beatblender/)   | [PLS](https://somafm.com/beatblender.pls)   |
 
 For all six SomaFM channels, bounded HTTPS GETs to the playlist's `ice2.somafm.com`
 128 kbit/s MP3 entries returned HTTP 200, `audio/mpeg`, nonempty audio bytes and
@@ -58,12 +55,6 @@ For all six SomaFM channels, bounded HTTPS GETs to the playlist's `ice2.somafm.c
 (`ice6`) returned HTTP 503 from the review environment; the selected `ice2`
 entries are another publisher-listed mirror. This is a point-in-time choice,
 not an automatic multi-mirror failover implementation.
-
-The three Deutschlandradio publisher URLs use `st01`, `st02` and `st03.sslstream.dlf.de`,
-respectively. Bounded HTTPS GETs followed HTTPS redirects to `rndfnk.com`, returning
-HTTP 200, `audio/mpeg`, MP3 frame prefixes and corresponding programme names.
-Only the stable publisher redirect URLs are stored; temporary signed CDN URLs
-are not copied into the catalog.
 
 Each check read at most 2,048 audio bytes and then closed the response. These
 results establish reachability and source agreement at review time. They do not
@@ -95,28 +86,13 @@ results against the official publisher player and on real devices. Streaming
 servers may treat command-line clients differently from browsers. This
 checker samples data and cancels rather than recording audio.
 
-## Publisher-sourced backup streams
-
-Deutschlandradio lists a 96 kbit/s AAC live stream for each of its three
-programmes alongside the existing 128 kbit/s MP3 stream:
-
-- Deutschlandfunk: `https://st01.sslstream.dlf.de/dlf/01/mid/aac/stream.aac?aggregator=web`
-- Deutschlandfunk Kultur: `https://st02.sslstream.dlf.de/dlf/02/mid/aac/stream.aac?aggregator=web`
-- Deutschlandfunk Nova: `https://st03.sslstream.dlf.de/dlf/03/mid/aac/stream.aac?aggregator=web`
-
-Source: [official Deutschlandradio streaming service list](https://www.deutschlandradio.de/streamingdienste-100.html),
-reviewed on 8 November 2026. These are the broadcaster's stable published URLs,
-not temporary CDN redirect destinations. Their format is different from the
-primary MP3 stream, so native AAC playback on Android and Safari requires
-real-device verification. **Publisher listing is not a live availability test**;
-check each endpoint with `npm run check:streams` before merging.
+## Backup streams
 
 The SomaFM channel pages publish direct MP3 mirror URLs, but explicitly restrict
 their intended use to individual/personal listening. Do not automatically add
 further SomaFM mirror endpoints to a public third-party app without clarifying
 the broadcaster's permission. See the [Groove Salad server-link terms](https://somafm.com/groovesalad/directstreamlinks.html).
 
-The stream diagnostic checks all 12 currently active primary URLs **plus**
-each configured backup independently (15 endpoints with three AAC backups). A successful bounded
+The stream diagnostic checks the nine primary URLs and any configured backups independently. A successful bounded
 check does not prove continuous listening, native decoding, station identity or
 permission to retransmit.

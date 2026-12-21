@@ -60,15 +60,13 @@ test('compact catalog preserves audio, navigation, reload and current search res
   window.history.replaceState({}, '', '/?campaign=demo');
   let page = mount();
   expect(page.container.querySelectorAll('article')).toHaveLength(stations.length);
-  expect(stations).toHaveLength(12);
+  expect(stations).toHaveLength(9);
   expect(page.container.textContent).not.toContain('Show more stations');
   const audio = window.Audio.mock.results[0].value;
   expect(audio.play).not.toHaveBeenCalled();
-  await act(async () =>
-    page.container.querySelector('[data-station-id="deutschlandfunk-nova"]').click(),
-  );
-  page.click('[aria-label="Add Deutschlandfunk Nova to favorites"]');
-  expect(JSON.parse(localStorage.getItem(RECENT_KEY)).stationIds[0]).toBe('deutschlandfunk-nova');
+  await act(async () => page.container.querySelector('[data-station-id="rmf-maxx"]').click());
+  page.click('[aria-label="Add RMF MAXX to favorites"]');
+  expect(JSON.parse(localStorage.getItem(RECENT_KEY)).stationIds[0]).toBe('rmf-maxx');
   const pauses = audio.pause.mock.calls.length;
   await act(async () => page.container.querySelector('#open-player').click());
   page.click('[aria-label="Back to stations"]');
@@ -81,21 +79,19 @@ test('compact catalog preserves audio, navigation, reload and current search res
   expect(page.container.querySelectorAll('article')).toHaveLength(stations.length);
   expect(window.Audio.mock.results[1].value.play).not.toHaveBeenCalled();
   expect(
-    page.container.querySelector('[aria-label="Remove Deutschlandfunk Nova from favorites"]'),
+    page.container.querySelector('[aria-label="Remove RMF MAXX from favorites"]'),
   ).not.toBeNull();
   const search = page.container.querySelector('#station-search');
   act(() => {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(
       search,
-      'culture deutschlandfunk',
+      'local weather',
     );
     search.dispatchEvent(new Event('input', { bubbles: true }));
   });
   expect(window.location.search).toContain('campaign=demo');
   expect(page.container.querySelectorAll('article')).toHaveLength(1);
-  expect(page.container.querySelector('[data-station-title]').textContent).toBe(
-    'Deutschlandfunk Kultur',
-  );
+  expect(page.container.querySelector('[data-station-title]').textContent).toBe('Radio Bielsko');
 });
 
 test('removed stations disappear from collections without erasing saved IDs', () => {
@@ -138,7 +134,7 @@ test('switching to Polish changes the UI without restarting radio or clearing fa
     language.dispatchEvent(new Event('change', { bubbles: true }));
   });
   expect(document.documentElement.lang).toBe('pl');
-  expect(page.container.textContent).toContain('Wszystkie stacje (12)');
+  expect(page.container.textContent).toContain('Wszystkie stacje (9)');
   expect(page.container.textContent).toContain('Szukaj stacji');
   expect(
     page.container.querySelector('[aria-label="Usuń PR Chicago z ulubionych"]'),
@@ -155,7 +151,7 @@ test('switching to Polish changes the UI without restarting radio or clearing fa
     language.dispatchEvent(new Event('change', { bubbles: true }));
   });
   expect(document.documentElement.lang).toBe('en');
-  expect(page.container.textContent).toContain('All stations (12)');
+  expect(page.container.textContent).toContain('All stations (9)');
 });
 
 test('the full app migrates old favorites and plays current catalog data', async () => {

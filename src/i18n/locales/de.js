@@ -220,12 +220,6 @@ export default {
     'Radio Bielsko • Lokale Nachrichten • Wetter • Regionale Informationen',
   'description.radio-eska': 'Radio Eska • Dance • Top 40 • Polnische Hits',
   'description.rmf-maxx': 'RMF MAXX • Dance • Elektronische Musik • Partymusik',
-  'description.deutschlandfunk':
-    'Deutsches öffentlich-rechtliches Radio: Nachrichten, Zeitgeschehen und Diskussion.',
-  'description.deutschlandfunk-kultur':
-    'Deutsches öffentlich-rechtliches Radio mit Kunst, Kultur und Musik.',
-  'description.deutschlandfunk-nova':
-    'Deutsches öffentlich-rechtliches Radio mit Wissen, Gesprächen und alternativer Musik.',
   'storage.favoritesNewer':
     'Gespeicherte Favoriten verwenden ein neueres Format. Die ursprünglichen Daten bleiben erhalten; Änderungen gelten nur für diese Sitzung.',
   'storage.recentNewer':

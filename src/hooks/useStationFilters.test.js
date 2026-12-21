@@ -65,9 +65,9 @@ test('recent results keep listening order, omit missing IDs and intersect refine
 });
 
 test('search matches all words across names, genres and descriptions with normalized accents', () => {
-  expect(ids({ q: '  german  culture ' })).toEqual(['deutschlandfunk-kultur']);
+  expect(ids({ q: '  local  weather ' })).toEqual(['radio-bielsko']);
   expect(ids({ q: 'somafm' })).toEqual([]);
-  expect(ids({ country: 'DE', language: 'de', q: 'culture' })).toEqual(['deutschlandfunk-kultur']);
+  expect(ids({ country: 'PL', language: 'pl', q: 'weather' })).toEqual(['radio-bielsko']);
   expect(ids({ q: 'jazz nonexisting' })).toEqual([]);
   const sample = [{ id: 'lodz', name: 'Radio Łódź', genres: ['Talk'], description: '' }];
   expect(filterStations(sample, [], { q: 'lodz' })).toEqual(sample);
@@ -76,7 +76,10 @@ test('search matches all words across names, genres and descriptions with normal
 test('bounded whole-number page URLs restore more results; invalid pages use the first page', () => {
   const options = getFilterOptions(stations);
   expect(readFilters(new URLSearchParams('page=2'), options).page).toBe(1);
-  const expandedOptions = getFilterOptions([...stations, { ...stations[0], id: 'extra-station' }]);
+  const expandedOptions = getFilterOptions([
+    ...stations,
+    ...Array.from({ length: 4 }, (_, i) => ({ ...stations[0], id: 'extra-' + i })),
+  ]);
   expect(readFilters(new URLSearchParams('page=2'), expandedOptions).page).toBe(2);
   for (const value of ['0', '-1', '2.5', '1e0', 'Infinity', '999999999999999999999']) {
     expect(readFilters(new URLSearchParams(`page=${value}`), options).page).toBe(1);
@@ -87,12 +90,10 @@ test('Polish search matches translated genre and description without changing st
   const localize = (key, params, fallback) => translate('pl', key, params, fallback);
   const results = filterStations(stations, [], { q: 'wiadomości' }, [], localize);
   expect(results.map((station) => station.id)).toContain('pr-chicago');
-  expect(results.map((station) => station.id)).toContain('deutschlandfunk');
+  expect(results.map((station) => station.id)).toContain('prl');
   expect(
-    filterStations(stations, [], { q: 'muzyka klasyczna' }, [], localize).map(
-      (station) => station.id,
-    ),
-  ).toEqual(['deutschlandfunk-kultur']);
+    filterStations(stations, [], { q: 'pogoda' }, [], localize).map((station) => station.id),
+  ).toEqual(['radio-bielsko']);
 });
 
 test('favorites follow saved order while preserving all refinement filters', () => {

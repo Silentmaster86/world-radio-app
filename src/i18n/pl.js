@@ -194,11 +194,6 @@ export const pl = {
   'description.radio-bielsko': 'Radio Bielsko • wiadomości lokalne • pogoda • informacje z regionu',
   'description.radio-eska': 'Radio Eska • muzyka taneczna • Top 40 • polskie przeboje',
   'description.rmf-maxx': 'RMF MAXX • muzyka taneczna • elektronika • muzyka imprezowa',
-  'description.deutschlandfunk': 'Niemieckie radio publiczne: wiadomości, aktualności i dyskusje.',
-  'description.deutschlandfunk-kultur':
-    'Niemieckie radio publiczne poświęcone sztuce, kulturze i muzyce.',
-  'description.deutschlandfunk-nova':
-    'Niemieckie radio publiczne: nauka, rozmowy i muzyka alternatywna.',
   'storage.favoritesNewer':
     'Zapisane ulubione mają nowszy format. Dane zostały zachowane; zmiany będą działać tylko w tej sesji.',
   'storage.recentNewer':

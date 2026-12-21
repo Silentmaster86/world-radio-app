@@ -126,7 +126,7 @@ test('two tabs add without overwriting one another and external deletion does no
     'Second station',
   ]);
   act(() => window.dispatchEvent(new StorageEvent('storage', { key: ADDED_KEY })));
-  expect(first.container.querySelector('p').textContent).toBe('13');
+  expect(first.container.querySelector('p').textContent).toBe('10');
 });
 
 test('unavailable storage is reported before adding and external deletion stops selected playback', async () => {

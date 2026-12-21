@@ -21,7 +21,7 @@ React and Vite. No account required.
 ## What you can do
 
 - **Discover radio worldwide.** Search the Radio Browser community directory by
-  station name and country. Start with 12 curated stations and add your own
+  station name and country. Start with 9 curated stations and add your own
   discoveries. Play compatible HTTPS MP3, AAC and HLS streams.
 - **Make it your library.** Save and reorder favorites, revisit recently played
   stations, filter by country/genre/language, remove added stations and share
