@@ -251,10 +251,10 @@ async function main() {
       // Direct routes, keyboard favorites, combined filters, reload and return navigation.
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(base, { waitUntil: 'networkidle' });
-      await page.waitForFunction(() => document.querySelectorAll('article').length === 12);
+      await page.waitForFunction(() => document.querySelectorAll('article').length === 9);
       assert.equal(await page.getByRole('button', { name: /Show more stations/ }).count(), 0);
       await page.reload({ waitUntil: 'networkidle' });
-      assert.equal(await page.locator('article').count(), 12);
+      assert.equal(await page.locator('article').count(), 9);
       await page.locator('[aria-controls="station-refinements"]').click();
       await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
       await page
@@ -330,26 +330,23 @@ async function main() {
       await page.locator('#station-genre').selectOption('Pop');
       await page.getByRole('heading', { name: 'No matching stations' }).waitFor();
       await page.getByRole('button', { name: 'Clear search and filters' }).click();
-      await page.waitForFunction(() => document.querySelectorAll('article').length === 12);
-      assert.equal(await page.locator('article').count(), 12);
-      await page.locator('#station-search').fill('german culture');
+      await page.waitForFunction(() => document.querySelectorAll('article').length === 9);
+      assert.equal(await page.locator('article').count(), 9);
+      await page.locator('#station-search').fill('local weather');
       await page.waitForFunction(() => document.querySelectorAll('article').length === 1);
-      assert.equal(
-        await page.locator('[data-station-title]').innerText(),
-        'Deutschlandfunk Kultur',
-      );
+      assert.equal(await page.locator('[data-station-title]').innerText(), 'Radio Bielsko');
       await screenshot(page, `${mode}-keyword-search`);
       await page.locator('#station-search').fill('');
-      await page.locator('#station-country').selectOption('DE');
-      await page.locator('#station-language').selectOption('de');
+      await page.locator('#station-country').selectOption('PL');
+      await page.locator('#station-language').selectOption('pl');
       await page.waitForFunction(() => document.querySelectorAll('article').length === 3);
-      await accessible(page, `${mode}-german-stations`);
-      await screenshot(page, `${mode}-german-stations`);
+      await accessible(page, `${mode}-polish-stations`);
+      await screenshot(page, `${mode}-polish-stations`);
       await page
         .locator('button:visible')
         .filter({ hasText: /^Reset filters$/ })
         .click();
-      await page.waitForFunction(() => document.querySelectorAll('article').length === 12);
+      await page.waitForFunction(() => document.querySelectorAll('article').length === 9);
       // Timer dialog works with a keyboard and stays active across routes.
       await page.getByRole('button', { name: 'Sleep timer', exact: true }).click();
       const timerDialog = page.getByRole('dialog', { name: 'Sleep timer', exact: true });
@@ -417,7 +414,7 @@ async function main() {
       await page
         .getByRole('button', { name: 'Remove Heart UK from favorites', exact: true })
         .click();
-      await page.getByRole('button', { name: 'All stations (12)', exact: true }).click();
+      await page.getByRole('button', { name: 'All stations (9)', exact: true }).click();
       await page.locator('#open-settings').click();
       await selectAppearance(page, mode === 'dark' ? 'light' : 'dark');
       await page.locator('#close-settings').click();
@@ -430,7 +427,7 @@ async function main() {
       await page.locator('#open-settings').click();
       await page.locator('#language').selectOption('pl');
       await page.locator('#close-settings').click();
-      await page.getByRole('button', { name: 'Wszystkie stacje (12)', exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Wszystkie stacje (9)', exact: true }).waitFor();
       assert.equal(await page.evaluate(() => document.documentElement.lang), 'pl');
       await page.locator('#station-search').fill('wiadomości');
       await page.waitForFunction(() => document.querySelectorAll('article').length > 0);
@@ -490,22 +487,39 @@ async function main() {
       'idle',
     );
     // A saved station without artwork uses the same responsive dock/car sizing.
-    await page.evaluate(() =>
+    await page.evaluate(() => {
+      const directoryId = '12345678-1234-1234-1234-123456789abc';
+      localStorage.setItem(
+        'wra:stations:v1',
+        JSON.stringify({
+          version: 1,
+          stations: [
+            {
+              directoryId,
+              name: 'Sample Radio',
+              url: 'https://radio.example/live',
+              countryCode: 'GB',
+              languageCodes: ['en'],
+              genres: [],
+            },
+          ],
+        }),
+      );
       localStorage.setItem(
         'wra:player:v1',
         JSON.stringify({
           version: 1,
-          stationId: 'deutschlandfunk-nova',
+          stationId: 'rb-' + directoryId,
           volume: 1,
           muted: false,
         }),
-      ),
-    );
+      );
+    });
     await page.setViewportSize({ width: 320, height: 568 });
     await page.reload({ waitUntil: 'networkidle' });
     const playerHeading = page
       .getByLabel('Radio player')
-      .getByRole('heading', { name: 'Deutschlandfunk Nova', exact: true });
+      .getByRole('heading', { name: 'Sample Radio', exact: true });
     await playerHeading.waitFor();
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await geometry(page);

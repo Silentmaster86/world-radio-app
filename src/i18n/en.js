@@ -188,10 +188,6 @@ export const en = {
   'description.radio-bielsko': 'Radio Bielsko • Local News • Weather • Regional Information',
   'description.radio-eska': 'Radio Eska • Dance • Top 40 • Polish Hits',
   'description.rmf-maxx': 'RMF MAXX • Dance • Electronic • Party Music',
-  'description.deutschlandfunk': 'German public radio: news, current affairs and discussion.',
-  'description.deutschlandfunk-kultur': 'German public radio with arts, culture and music.',
-  'description.deutschlandfunk-nova':
-    'German public radio with knowledge, conversation and alternative music.',
   'storage.favoritesNewer':
     'Saved favorites use a newer format. The original data is preserved; changes will stay in this session.',
   'storage.recentNewer':

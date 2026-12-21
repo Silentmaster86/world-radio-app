@@ -208,12 +208,6 @@ export default {
   'description.radio-bielsko': 'Radio Bielsko • Місцеві новини • Погода • Регіональна інформація',
   'description.radio-eska': 'Radio Eska • Танцювальна музика • Топ 40 • Польські хіти',
   'description.rmf-maxx': 'RMF MAXX • Танцювальна музика • Електроніка • Музика для вечірок',
-  'description.deutschlandfunk':
-    'Німецьке суспільне радіо: новини, актуальні події та обговорення.',
-  'description.deutschlandfunk-kultur':
-    'Німецьке суспільне радіо про мистецтво, культуру та музику.',
-  'description.deutschlandfunk-nova':
-    'Німецьке суспільне радіо зі знаннями, розмовами та альтернативною музикою.',
   'storage.favoritesNewer':
     'Збережені улюблені мають новіший формат. Початкові дані збережено; зміни діють лише в цьому сеансі.',
   'storage.recentNewer':

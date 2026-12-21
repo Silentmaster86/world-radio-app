@@ -198,10 +198,10 @@ async function main() {
     assert.equal(await page.evaluate(() => window.__pwaAudio[0].playCalls), 0);
     await page.screenshot({ path: path.join(output, 'offline-recent.png'), fullPage: true });
     await page.goto(`${base}/?page=2`, { waitUntil: 'domcontentloaded' });
-    assert.equal(await page.locator('article').count(), 12);
+    assert.equal(await page.locator('article').count(), 9);
     await page.locator('[aria-controls="station-refinements"]').click();
-    await page.locator('#station-country').selectOption('DE');
-    await page.locator('#station-language').selectOption('de');
+    await page.locator('#station-country').selectOption('PL');
+    await page.locator('#station-language').selectOption('pl');
     await page.waitForFunction(() => document.querySelectorAll('article').length === 3);
     assert.equal(await page.locator('article [data-station-logo]').count(), 3);
     assert.equal(await page.evaluate(() => window.__pwaAudio[0].playCalls), 0);

@@ -178,7 +178,7 @@ async function main() {
           await geometry(page);
           assert.ok(
             (await page.locator('.collection-tabs').textContent()).includes(
-              expected['filters.all'].replace('{count}', '12'),
+              expected['filters.all'].replace('{count}', '9'),
             ),
           );
           await accessible(page, `${code}-${colorScheme}-${viewport.width}-home`);
